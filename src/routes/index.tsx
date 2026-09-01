@@ -21,9 +21,11 @@ import { SiteLayout } from "@/components/SiteLayout";
 import heroImg from "@/assets/hero-construction.jpg";
 import engineerAsset from "@/assets/parko-site-2.jpeg.asset.json";
 import projCommercial from "@/assets/project-commercial.jpg";
-import projResidential from "@/assets/project-residential.jpg";
-import projInfra from "@/assets/project-infrastructure.jpg";
 import projIndustrial from "@/assets/project-industrial.jpg";
+import proj05Poster from "@/assets/portfolio-05-poster.jpg.asset.json";
+import proj06Poster from "@/assets/portfolio-06-poster.jpg.asset.json";
+import siteDevPoster from "@/assets/site-development-poster.jpg.asset.json";
+import sanitaryPoster from "@/assets/sanitaryware-poster.jpg.asset.json";
 import { MaskedHeading } from "@/components/motion/MaskedHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
@@ -300,10 +302,10 @@ function GaugeBar({ delay = 0 }: { delay?: number }) {
 
 /* ---------------- PROJECTS ---------------- */
 const PROJECTS = [
-  { name: "Modern Family Home", img: projResidential },
-  { name: "Downtown Office Tower", img: projCommercial },
-  { name: "Luxury Apartment Complex", img: projIndustrial },
-  { name: "Retail Center Renovation", img: projInfra },
+  { name: "Residential Build Progress", img: proj06Poster.url },
+  { name: "Commercial Build Progress", img: proj05Poster.url },
+  { name: "Site Development Works", img: siteDevPoster.url },
+  { name: "Sanitary Ware Installation", img: sanitaryPoster.url },
 ];
 
 function Projects() {
