@@ -27,7 +27,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-6 flex gap-2">
             {[
-              { Icon: Facebook, platform: "Facebook", href: "https://www.facebook.com/kwasilestos" },
+              { Icon: Facebook, platform: "Facebook", href: "https://www.facebook.com/asiedu.lestos" },
               {
                 platform: "TikTok",
                 href: "https://www.tiktok.com/@parkopengineeringltd",
