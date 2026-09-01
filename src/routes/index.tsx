@@ -302,10 +302,10 @@ function GaugeBar({ delay = 0 }: { delay?: number }) {
 
 /* ---------------- PROJECTS ---------------- */
 const PROJECTS = [
-  { name: "Modern Family Home", img: projResidential },
-  { name: "Downtown Office Tower", img: projCommercial },
-  { name: "Luxury Apartment Complex", img: projIndustrial },
-  { name: "Retail Center Renovation", img: projInfra },
+  { name: "Residential Build Progress", img: proj06Poster.url },
+  { name: "Commercial Build Progress", img: proj05Poster.url },
+  { name: "Site Development Works", img: siteDevPoster.url },
+  { name: "Sanitary Ware Installation", img: sanitaryPoster.url },
 ];
 
 function Projects() {
