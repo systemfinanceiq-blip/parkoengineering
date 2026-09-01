@@ -44,6 +44,12 @@ export function SiteFooter() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  // Preview/iframe sandboxes can block plain target="_blank" navigations.
+                  e.preventDefault();
+                  const win = window.open(href, "_blank", "noopener,noreferrer");
+                  if (!win) window.top!.location.href = href;
+                }}
                 aria-label={`Parko Engineering on ${platform}`}
                 className="grid h-9 w-9 place-items-center rounded-sm border border-primary-foreground/20 hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
               >
