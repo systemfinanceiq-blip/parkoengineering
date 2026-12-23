@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -56,6 +57,7 @@ const PROJECTS: Array<{
 ];
 
 function PortfolioPage() {
+  const managedItems = useContentCollection("portfolio", PROJECTS);
   const [filter, setFilter] = useState("all");
   const filters = [
     { id: "all", label: "All" },
@@ -68,7 +70,7 @@ function PortfolioPage() {
     { id: "commercial", label: "Commercial" },
     { id: "residential", label: "Residential" },
   ];
-  const visible = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.tag === filter);
+  const visible = filter === "all" ? managedItems : managedItems.filter((p) => p.tag === filter);
 
   return (
     <SiteLayout>
@@ -104,7 +106,7 @@ function PortfolioPage() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   {p.video ? (
-                    <video
+                    <ContentVideo contentKey="media:portfolio:0"
                       src={p.video}
                       poster={p.img}
                       autoPlay
@@ -115,7 +117,7 @@ function PortfolioPage() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   ) : (
-                    <img
+                    <ContentImage contentKey="media:portfolio:1"
                       src={p.img}
                       alt={p.name}
                       loading="lazy"
@@ -128,13 +130,13 @@ function PortfolioPage() {
                     {p.sector.toUpperCase()}
                   </div>
                   <div className="absolute top-3 right-3 bg-background/90 text-foreground text-[10px] font-bold tracking-wider px-2 py-1 rounded-sm">
-                    {p.year}
+                    <ContentValue value={p.year} />
                   </div>
                 </div>
                 <div className="p-5 border-t border-border">
-                  <h2 className="font-display font-bold text-lg uppercase tracking-tight">{p.name}</h2>
+                  <h2 className="font-display font-bold text-lg uppercase tracking-tight"><ContentValue value={p.name} /></h2>
                   <p className="mt-1 text-sm text-muted-foreground flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5" /> {p.location}
+                    <MapPin className="h-3.5 w-3.5" /> <ContentValue value={p.location} />
                   </p>
                 </div>
               </article>

@@ -1,0 +1,2 @@
+CREATE POLICY "Website media reads" ON storage.objects FOR SELECT TO anon,authenticated USING(bucket_id='website-media');
+CREATE POLICY "Admins upload website media" ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='website-media' AND (select public.has_role((select auth.uid()),'admin')));

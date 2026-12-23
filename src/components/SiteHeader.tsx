@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -9,6 +10,7 @@ const NAV = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/gallery", label: "Gallery" },
+  { to: "/for-sale", label: "For Sale" },
   { to: "/team", label: "Team" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
@@ -37,20 +39,16 @@ export function SiteHeader() {
     >
       <div className="container-wide flex h-16 items-center justify-between md:h-20">
         <Link to="/" className="flex items-center gap-3 group">
-          <img
+          <ContentImage contentKey="media:SiteHeader:0"
             src={logo}
             alt="Parko P. Engineering Ltd."
             className="h-10 w-10 md:h-11 md:w-11 object-contain"
           />
-          <span className="font-display font-extrabold tracking-tight text-foreground text-base md:text-lg leading-none">
-            PARKO P. ENGINEERING
-            <span className="block text-[10px] font-medium tracking-[0.22em] text-muted-foreground mt-1">
-              BUILD SMART · YOU DREAM IT · WE BUILD IT
-            </span>
+          <span className="font-display font-extrabold tracking-tight text-foreground text-base md:text-lg leading-none"><ContentValue value={"PARKO P. ENGINEERING"} /><span className="block text-[10px] font-medium tracking-[0.22em] text-muted-foreground mt-1"><ContentValue value={"BUILD SMART · YOU DREAM IT · WE BUILD IT"} /></span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {NAV.map((item) => {
             const active = location.pathname === item.to;
             return (
@@ -62,7 +60,7 @@ export function SiteHeader() {
                   active ? "text-accent" : "text-foreground/80 hover:text-foreground"
                 }`}
               >
-                {item.label}
+                <ContentValue value={item.label} />
               </Link>
             );
           })}
@@ -72,13 +70,11 @@ export function SiteHeader() {
           <Link
             to="/contact"
             className="hidden md:inline-flex items-center bg-accent text-accent-foreground px-4 py-2.5 text-sm font-bold rounded-sm hover:brightness-95 transition-all shadow-sm hover:shadow"
-          >
-            REQUEST A QUOTE
-          </Link>
+          ><ContentValue value={"REQUEST A QUOTE"} /></Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden grid h-10 w-10 place-items-center rounded-sm border border-border text-foreground"
+            className="xl:hidden grid h-10 w-10 place-items-center rounded-sm border border-border text-foreground"
             aria-label="Toggle menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -87,7 +83,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="xl:hidden border-t border-border bg-background">
           <div className="container-wide py-3 flex flex-col">
             {NAV.map((item) => (
               <Link
@@ -95,15 +91,13 @@ export function SiteHeader() {
                 to={item.to}
                 className="py-3 text-sm font-semibold text-foreground/80 hover:text-primary border-b border-border last:border-0"
               >
-                {item.label}
+                <ContentValue value={item.label} />
               </Link>
             ))}
             <Link
               to="/contact"
               className="mt-4 inline-flex items-center justify-center bg-accent text-accent-foreground px-4 py-3 text-sm font-bold rounded-sm"
-            >
-              REQUEST A QUOTE
-            </Link>
+            ><ContentValue value={"REQUEST A QUOTE"} /></Link>
           </div>
         </div>
       )}

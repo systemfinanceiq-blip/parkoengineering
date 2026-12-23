@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -17,6 +18,9 @@ import {
 } from "lucide-react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { featuredListingOptions } from "@/lib/listings";
+import { FeaturedPropertyPopup } from "@/components/FeaturedPropertyPopup";
 import { SiteLayout } from "@/components/SiteLayout";
 import heroImg from "@/assets/hero-construction.jpg";
 import engineerAsset from "@/assets/parko-site-2.jpeg.asset.json";
@@ -34,6 +38,9 @@ import { RippleHover } from "@/components/motion/RippleHover";
 import { EASE_STRUCT } from "@/components/motion/easing";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(featuredListingOptions()),
+  errorComponent: () => <SiteLayout><p className="container-wide py-20"><ContentValue value={"Please refresh to load the website."} /></p></SiteLayout>,
+  notFoundComponent: () => <SiteLayout><p><ContentValue value={"Page not found."} /></p></SiteLayout>,
   head: () => ({
     meta: [
       { title: "Construction Company in Ghana | Parko Engineering" },
@@ -48,6 +55,8 @@ export const Route = createFileRoute("/")({
         content:
           "Residential and commercial construction experts in Ghana — quality, safety and on-time delivery.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://parkoengineering.com/" },
     ],
     links: [{ rel: "canonical", href: "https://parkoengineering.com/" }],
@@ -57,8 +66,10 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { data } = useSuspenseQuery(featuredListingOptions());
   return (
     <SiteLayout>
+      <FeaturedPropertyPopup listings={data} />
       <Hero />
       <Services />
       <WhyChooseUs />
@@ -83,7 +94,7 @@ function Hero() {
   return (
     <section ref={ref} className="relative overflow-hidden">
       <motion.div className="absolute inset-0" style={{ y: parallaxY, scale: parallaxScale }}>
-        <img
+        <ContentImage contentKey="media:index:0"
           src={heroImg}
           alt="Construction site at sunset with cranes and crew"
           className="h-full w-full object-cover"
@@ -107,9 +118,7 @@ function Hero() {
               initial={{ width: 0 }}
               animate={{ width: 40 }}
               transition={{ duration: 0.8, ease: EASE_STRUCT, delay: 0.1 }}
-            />
-            PARKO P. ENGINEERING LTD.
-          </motion.p>
+            /><ContentValue value={"PARKO P. ENGINEERING LTD."} /></motion.p>
 
           <MaskedHeading
             as="h1"
@@ -123,10 +132,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_STRUCT, delay: 0.9 }}
-          >
-            Trusted residential &amp; commercial construction experts delivering quality, safety,
-            and on-time results.
-          </motion.p>
+          ><ContentValue value={"Trusted residential & commercial construction experts delivering quality, safety, and on-time results."} /></motion.p>
 
           <motion.div
             className="mt-8 flex flex-wrap gap-3"
@@ -137,15 +143,12 @@ function Hero() {
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3.5 text-sm font-bold tracking-wide rounded-md hover:brightness-95 transition-all shadow-lg"
-            >
-              Get a Free Quote <ChevronRight className="h-4 w-4" />
+            ><ContentValue value={"Get a Free Quote"} /><ChevronRight className="h-4 w-4" />
             </Link>
             <Link
               to="/portfolio"
               className="inline-flex items-center gap-2 border border-white/40 text-white px-6 py-3.5 text-sm font-bold tracking-wide rounded-md hover:bg-white/10 transition-all"
-            >
-              View Our Projects
-            </Link>
+            ><ContentValue value={"View Our Projects"} /></Link>
           </motion.div>
         </div>
       </div>
@@ -169,9 +172,7 @@ function Services() {
       <BlueprintBackdrop opacity={0.25} />
       <div className="container-wide relative">
         <Reveal>
-          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl">
-            Our Services
-          </h2>
+          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl"><ContentValue value={"Our Services"} /></h2>
         </Reveal>
         <div className="mt-3 h-px w-full bg-white/10" />
 
@@ -187,9 +188,9 @@ function Services() {
                     <s.icon className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <h3 className="mt-5 font-display font-bold text-white text-base leading-tight">
-                    {s.title}
+                    <ContentValue value={s.title} />
                   </h3>
-                  <p className="mt-2 text-sm text-white/65">{s.desc}</p>
+                  <p className="mt-2 text-sm text-white/65"><ContentValue value={s.desc} /></p>
                 </Link>
               </RippleHover>
             </Reveal>
@@ -221,16 +222,14 @@ function WhyChooseUs() {
     <section className="py-16 md:py-24" style={{ background: "oklch(0.94 0.008 250)" }}>
       <div className="container-wide">
         <Reveal>
-          <h2 className="font-display font-extrabold text-3xl md:text-4xl" style={{ color: "oklch(0.21 0.035 255)" }}>
-            Why Choose Parko Engineering
-          </h2>
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl" style={{ color: "oklch(0.21 0.035 255)" }}><ContentValue value={"Why Choose Parko Engineering"} /></h2>
         </Reveal>
         <div className="mt-3 h-px w-full" style={{ background: "oklch(0.85 0.01 250)" }} />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2 items-center">
           <Reveal>
             <div className="overflow-hidden rounded-lg spotlight-card border border-transparent">
-              <img
+              <ContentImage contentKey="media:index:1"
                 src={engineerAsset.url}
                 alt="Lead engineer on site with blueprints"
                 className="spotlight-media w-full aspect-[4/3] object-cover"
@@ -250,7 +249,7 @@ function WhyChooseUs() {
                   <w.icon className="h-5 w-5" />
                 </span>
                 <span className="font-display font-bold text-sm" style={{ color: "oklch(0.21 0.035 255)" }}>
-                  {w.title}
+                  <ContentValue value={w.title} />
                 </span>
               </Reveal>
             ))}
@@ -273,7 +272,7 @@ function WhyChooseUs() {
                 <CountUp to={m.value} suffix={m.suffix} duration={1.2} />
               </p>
               <p className="mt-2 text-[11px] font-bold tracking-[0.16em] uppercase" style={{ color: "oklch(0.45 0.02 250)" }}>
-                {m.label}
+                <ContentValue value={m.label} />
               </p>
               <GaugeBar delay={0.2 + i * 0.05} />
             </Reveal>
@@ -313,16 +312,14 @@ function Projects() {
     <section className="py-16 md:py-24 bg-surface-strong">
       <div className="container-wide">
         <Reveal>
-          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl">
-            Our Projects
-          </h2>
+          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl"><ContentValue value={"Our Projects"} /></h2>
         </Reveal>
         <div className="mt-3 h-px w-full bg-white/10" />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.name} index={i} as="article" className="spotlight-card group relative overflow-hidden rounded-lg border border-white/10">
-              <img
+              <ContentImage contentKey="media:index:2"
                 src={p.img}
                 alt={p.name}
                 loading="lazy"
@@ -330,7 +327,7 @@ function Projects() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               <h3 className="absolute left-4 bottom-4 right-4 font-display font-bold text-white text-base leading-tight">
-                {p.name}
+                <ContentValue value={p.name} />
               </h3>
             </Reveal>
           ))}
@@ -340,8 +337,7 @@ function Projects() {
           <Link
             to="/portfolio"
             className="inline-flex items-center gap-2 rounded-md border border-white/30 text-white px-6 py-3 text-sm font-bold hover:bg-white/10 transition-all"
-          >
-            View All Projects <ChevronRight className="h-4 w-4" />
+          ><ContentValue value={"View All Projects"} /><ChevronRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -372,15 +368,13 @@ function Testimonials() {
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
       <div className="absolute inset-0">
-        <img src={projCommercial} alt="" className="h-full w-full object-cover opacity-25" />
+        <ContentImage contentKey="media:index:3" src={projCommercial} alt="" className="h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
       </div>
 
       <div className="container-wide relative">
         <Reveal>
-          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl">
-            Client Testimonials
-          </h2>
+          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl"><ContentValue value={"Client Testimonials"} /></h2>
         </Reveal>
         <div className="mt-3 h-px w-full bg-white/10" />
 
@@ -398,14 +392,12 @@ function Testimonials() {
                   {t.name.charAt(0)}
                 </span>
                 <span>
-                  <p className="font-display font-bold text-white text-sm">{t.name}</p>
-                  <p className="text-[11px] tracking-wider text-accent uppercase">{t.role}</p>
+                  <p className="font-display font-bold text-white text-sm"><ContentValue value={t.name} /></p>
+                  <p className="text-[11px] tracking-wider text-accent uppercase"><ContentValue value={t.role} /></p>
                   <span className="block mt-1 h-0.5 w-8 bg-accent" />
                 </span>
               </div>
-              <blockquote className="mt-4 text-sm text-white/80 italic leading-relaxed">
-                "{t.quote}"
-              </blockquote>
+              <blockquote className="mt-4 text-sm text-white/80 italic leading-relaxed"><ContentValue value={"\""} /><ContentValue value={t.quote} /><ContentValue value={"\""} /></blockquote>
             </Reveal>
           ))}
         </div>
@@ -414,8 +406,7 @@ function Testimonials() {
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 text-sm font-bold rounded-md hover:brightness-95 transition-all shadow-lg"
-          >
-            Request a Free Quote <ChevronRight className="h-4 w-4" />
+          ><ContentValue value={"Request a Free Quote"} /><ChevronRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -428,27 +419,22 @@ function CTABanner() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <img src={projIndustrial} alt="" className="h-full w-full object-cover opacity-30" />
+        <ContentImage contentKey="media:index:4" src={projIndustrial} alt="" className="h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/60" />
       </div>
       <div className="container-wide relative py-16 md:py-20 text-center">
         <Reveal>
-          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl">
-            Planning a Construction Project?
-          </h2>
+          <h2 className="font-display font-extrabold text-white text-3xl md:text-4xl"><ContentValue value={"Planning a Construction Project?"} /></h2>
         </Reveal>
         <Reveal index={1}>
-          <p className="mt-3 text-white/80">
-            Let Parko Engineering bring your vision to life.
-          </p>
+          <p className="mt-3 text-white/80"><ContentValue value={"Let Parko Engineering bring your vision to life."} /></p>
         </Reveal>
         <Reveal index={2}>
           <div className="mt-7 flex justify-center">
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-7 py-3.5 text-sm font-bold rounded-md hover:brightness-95 transition-all shadow-lg"
-            >
-              Request a Free Quote <ArrowRight className="h-4 w-4" />
+            ><ContentValue value={"Request a Free Quote"} /><ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Reveal>

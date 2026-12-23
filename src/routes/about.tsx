@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CheckCircle2, Award, Target, Eye } from "lucide-react";
@@ -35,7 +36,7 @@ function AboutPage() {
       <section className="py-20 md:py-24">
         <div className="container-wide grid lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
-            <img
+            <ContentImage contentKey="media:about:0"
               src={aboutAsset.url}
               alt="Parko Engineering site supervisor on a live construction site"
               width={1200}
@@ -44,27 +45,16 @@ function AboutPage() {
               className="w-full h-full object-cover rounded-md"
             />
             <div className="absolute -bottom-6 -right-6 hidden md:block bg-accent text-accent-foreground px-6 py-5 rounded-md shadow-xl">
-              <p className="font-display font-black text-4xl leading-none">5+</p>
-              <p className="text-xs font-bold tracking-[0.18em] mt-2">YEARS DELIVERING</p>
+              <p className="font-display font-black text-4xl leading-none"><ContentValue value={"5+"} /></p>
+              <p className="text-xs font-bold tracking-[0.18em] mt-2"><ContentValue value={"YEARS DELIVERING"} /></p>
             </div>
           </div>
 
           <div>
-            <p className="accent-line text-xs font-bold tracking-[0.22em] text-primary">OUR STORY</p>
-            <h2 className="mt-3 font-display font-black uppercase text-3xl md:text-4xl leading-tight">
-              Engineering That Outlasts Generations
-            </h2>
-            <p className="mt-5 text-muted-foreground leading-relaxed">
-              Founded with a single mandate — to bring world-class engineering discipline to every
-              site we manage — Parko has grown into one of Ghana's most trusted full-service
-              construction firms. Our work spans commercial high-rises, residential estates, civil
-              infrastructure, and heavy plant operations.
-            </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              We supervise our own sites, draft our own architecture, survey our own land, and
-              operate our own crane, backhoe and tipper fleet. That vertical integration is how we
-              deliver on time, on spec, and on budget — every time.
-            </p>
+            <p className="accent-line text-xs font-bold tracking-[0.22em] text-primary"><ContentValue value={"OUR STORY"} /></p>
+            <h2 className="mt-3 font-display font-black uppercase text-3xl md:text-4xl leading-tight"><ContentValue value={"Engineering That Outlasts Generations"} /></h2>
+            <p className="mt-5 text-muted-foreground leading-relaxed"><ContentValue value={"Founded with a single mandate — to bring world-class engineering discipline to every site we manage — Parko has grown into one of Ghana's most trusted full-service construction firms. Our work spans commercial high-rises, residential estates, civil infrastructure, and heavy plant operations."} /></p>
+            <p className="mt-4 text-muted-foreground leading-relaxed"><ContentValue value={"We supervise our own sites, draft our own architecture, survey our own land, and operate our own crane, backhoe and tipper fleet. That vertical integration is how we deliver on time, on spec, and on budget — every time."} /></p>
             <ul className="mt-7 grid sm:grid-cols-2 gap-3">
               {[
                 "Licensed contractor in Ghana",
@@ -74,7 +64,7 @@ function AboutPage() {
               ].map((b) => (
                 <li key={b} className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-                  <span className="text-foreground">{b}</span>
+                  <span className="text-foreground"><ContentValue value={b} /></span>
                 </li>
               ))}
             </ul>
@@ -84,12 +74,8 @@ function AboutPage() {
 
       <section className="bg-surface py-20 md:py-24">
         <div className="container-wide">
-          <p className="accent-line text-xs font-bold tracking-[0.22em] text-primary text-center md:text-left">
-            WHAT DRIVES US
-          </p>
-          <h2 className="mt-3 font-display font-black uppercase text-3xl md:text-4xl text-center md:text-left">
-            Mission · Vision · Values
-          </h2>
+          <p className="accent-line text-xs font-bold tracking-[0.22em] text-primary text-center md:text-left"><ContentValue value={"WHAT DRIVES US"} /></p>
+          <h2 className="mt-3 font-display font-black uppercase text-3xl md:text-4xl text-center md:text-left"><ContentValue value={"Mission · Vision · Values"} /></h2>
 
           <div className="mt-10 grid md:grid-cols-3 gap-5">
             {[
@@ -116,8 +102,8 @@ function AboutPage() {
               <div className="grid h-12 w-12 place-items-center bg-primary text-primary-foreground rounded-sm">
                 <c.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 font-display font-bold text-xl uppercase">{c.title}</h3>
-              <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{c.body}</p>
+              <h3 className="mt-5 font-display font-bold text-xl uppercase"><ContentValue value={c.title} /></h3>
+              <p className="mt-3 text-muted-foreground text-sm leading-relaxed"><ContentValue value={c.body} /></p>
             </div>
           ))}
           </div>

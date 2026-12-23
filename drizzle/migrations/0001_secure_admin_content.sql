@@ -1,0 +1,36 @@
+CREATE TYPE public.app_role AS ENUM ('admin');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,role public.app_role NOT NULL,UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated; GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users read their role" ON public.user_roles FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
+CREATE FUNCTION public.has_role(_user_id uuid,_role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role) $$;
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role;
+CREATE FUNCTION public.sync_approved_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN
+IF lower(NEW.email) IN ('parkopengineering@gmail.com','obenga160@gmail.com') AND NEW.email_confirmed_at IS NOT NULL THEN
+INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT DO NOTHING;
+ELSE DELETE FROM public.user_roles WHERE user_id = NEW.id AND role = 'admin'; END IF;
+RETURN NEW; END $$;
+CREATE TRIGGER sync_approved_admin AFTER INSERT OR UPDATE OF email,email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.sync_approved_admin();
+INSERT INTO public.user_roles(user_id,role) SELECT id,'admin' FROM auth.users WHERE lower(email) IN ('parkopengineering@gmail.com','obenga160@gmail.com') AND email_confirmed_at IS NOT NULL ON CONFLICT DO NOTHING;
+DROP POLICY "Visitors read active listings" ON public.for_sale_ads;
+CREATE POLICY "Visitors read active listings" ON public.for_sale_ads FOR SELECT TO anon USING(status='active');
+CREATE POLICY "Members read listings" ON public.for_sale_ads FOR SELECT TO authenticated USING(status='active' OR (select public.has_role((select auth.uid()),'admin')));
+GRANT INSERT,UPDATE,DELETE ON public.for_sale_ads TO authenticated;
+CREATE POLICY "Admins create listings" ON public.for_sale_ads FOR INSERT TO authenticated WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admins edit listings" ON public.for_sale_ads FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admins remove listings" ON public.for_sale_ads FOR DELETE TO authenticated USING((select public.has_role((select auth.uid()),'admin')));
+CREATE TABLE public.website_content (key text PRIMARY KEY, value text NOT NULL);
+CREATE TABLE public.website_collections (key text PRIMARY KEY, items jsonb NOT NULL DEFAULT '[]');
+GRANT SELECT ON public.website_content,public.website_collections TO anon;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.website_content,public.website_collections TO authenticated;
+GRANT ALL ON public.website_content,public.website_collections TO service_role;
+ALTER TABLE public.website_content ENABLE ROW LEVEL SECURITY; ALTER TABLE public.website_collections ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public content" ON public.website_content FOR SELECT TO anon,authenticated USING(true);
+CREATE POLICY "Public collections" ON public.website_collections FOR SELECT TO anon,authenticated USING(true);
+CREATE POLICY "Admin content insert" ON public.website_content FOR INSERT TO authenticated WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admin content update" ON public.website_content FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admin content delete" ON public.website_content FOR DELETE TO authenticated USING((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admin collections insert" ON public.website_collections FOR INSERT TO authenticated WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admin collections update" ON public.website_collections FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Admin collections delete" ON public.website_collections FOR DELETE TO authenticated USING((select public.has_role((select auth.uid()),'admin')));

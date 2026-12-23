@@ -1,3 +1,4 @@
+import { ContentValue, useContentText } from "@/components/WebsiteContent";
 import { motion } from "framer-motion";
 import { EASE_STRUCT } from "./easing";
 
@@ -20,7 +21,8 @@ export function MaskedHeading({
   delay = 0,
   as: Tag = "h1",
 }: Props) {
-  const lines = text.split("\n");
+  const managedText = useContentText(text);
+  const lines = managedText.split("\n");
   let wordIndex = 0;
 
   return (
@@ -45,7 +47,7 @@ export function MaskedHeading({
                     ease: EASE_STRUCT,
                   }}
                 >
-                  {word}
+                  <ContentValue value={word} />
                 </motion.span>
               </span>
             );

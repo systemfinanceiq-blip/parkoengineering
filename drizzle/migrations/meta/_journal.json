@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798016888051,
+      "tag": "0000_create_for_sale_ads",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798016991264,
+      "tag": "0001_secure_admin_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798017022121,
+      "tag": "0002_website_media_access",
+      "breakpoints": true
+    }
+  ]
+}

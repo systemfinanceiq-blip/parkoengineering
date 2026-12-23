@@ -1,3 +1,4 @@
+import { ContentAnchor, ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Phone, Mail, MapPin } from "lucide-react";
 import logo from "@/assets/parko-logo.jpeg";
@@ -9,22 +10,13 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center bg-background rounded-sm p-1">
-              <img src={logo} alt="Parko P. Engineering Ltd." className="h-full w-full object-contain" />
+              <ContentImage contentKey="media:SiteFooter:0" src={logo} alt="Parko P. Engineering Ltd." className="h-full w-full object-contain" />
             </span>
-            <span className="font-display font-extrabold tracking-tight text-base leading-none">
-              PARKO P. ENGINEERING
-              <span className="block text-[10px] font-medium tracking-[0.22em] text-primary-foreground/70 mt-1">
-                BUILD SMART · YOU DREAM IT · WE BUILD IT
-              </span>
+            <span className="font-display font-extrabold tracking-tight text-base leading-none"><ContentValue value={"PARKO P. ENGINEERING"} /><span className="block text-[10px] font-medium tracking-[0.22em] text-primary-foreground/70 mt-1"><ContentValue value={"BUILD SMART · YOU DREAM IT · WE BUILD IT"} /></span>
             </span>
           </div>
-          <p className="mt-5 text-sm text-primary-foreground/75 leading-relaxed italic">
-            "Build smart. You Dream It. We Build It."
-          </p>
-          <p className="mt-3 text-sm text-primary-foreground/75 leading-relaxed">
-            Delivering structural excellence in commercial, residential and civil infrastructure
-            projects across Ghana.
-          </p>
+          <p className="mt-5 text-sm text-primary-foreground/75 leading-relaxed italic"><ContentValue value={"\"Build smart. You Dream It. We Build It.\""} /></p>
+          <p className="mt-3 text-sm text-primary-foreground/75 leading-relaxed"><ContentValue value={"Delivering structural excellence in commercial, residential and civil infrastructure projects across Ghana."} /></p>
           <div className="mt-6 flex gap-2">
             {[
               { Icon: Facebook, platform: "Facebook", href: "https://www.facebook.com/asiedu.lestos" },
@@ -39,7 +31,7 @@ export function SiteFooter() {
               },
               { Icon: Instagram, platform: "Instagram", href: "https://www.instagram.com/parko_p_engineering_ltd" },
             ].map(({ Icon, platform, href, render }) => (
-              <a
+              <ContentAnchor
                 key={platform}
                 href={href}
                 target="_blank"
@@ -54,25 +46,26 @@ export function SiteFooter() {
                 className="grid h-9 w-9 place-items-center rounded-sm border border-primary-foreground/20 hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
               >
                 {render ? render() : <Icon className="h-4 w-4" />}
-              </a>
+              </ContentAnchor>
             ))}
           </div>
         </div>
 
         <div>
-          <h4 className="text-xs font-bold tracking-[0.22em] text-accent">COMPANY</h4>
+          <h4 className="text-xs font-bold tracking-[0.22em] text-accent"><ContentValue value={"COMPANY"} /></h4>
           <ul className="mt-5 space-y-3 text-sm">
             {[
               { to: "/about", label: "About Us" },
               { to: "/services", label: "Services" },
               { to: "/portfolio", label: "Portfolio" },
               { to: "/gallery", label: "Gallery" },
+              { to: "/for-sale", label: "For Sale" },
               { to: "/team", label: "Team" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  {l.label}
+                  <ContentValue value={l.label} />
                 </Link>
               </li>
             ))}
@@ -80,32 +73,30 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-xs font-bold tracking-[0.22em] text-accent">SPECIALIZATIONS</h4>
+          <h4 className="text-xs font-bold tracking-[0.22em] text-accent"><ContentValue value={"SPECIALIZATIONS"} /></h4>
           <ul className="mt-5 space-y-3 text-sm text-primary-foreground/80">
-            <li>Construction Site Supervision</li>
-            <li>Architectural Drawings</li>
-            <li>Project Management</li>
-            <li>Land Surveys</li>
-            <li>Crane &amp; Tipper Operations</li>
+            <li><ContentValue value={"Construction Site Supervision"} /></li>
+            <li><ContentValue value={"Architectural Drawings"} /></li>
+            <li><ContentValue value={"Project Management"} /></li>
+            <li><ContentValue value={"Land Surveys"} /></li>
+            <li><ContentValue value={"Crane & Tipper Operations"} /></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-xs font-bold tracking-[0.22em] text-accent">GET IN TOUCH</h4>
+          <h4 className="text-xs font-bold tracking-[0.22em] text-accent"><ContentValue value={"GET IN TOUCH"} /></h4>
           <ul className="mt-5 space-y-4 text-sm">
             <li className="flex gap-3">
               <Phone className="h-4 w-4 mt-0.5 text-accent shrink-0" />
-              <span className="text-primary-foreground/85">0247 253 905<br/>0572 011 270</span>
+              <span className="text-primary-foreground/85"><ContentValue value={"0247 253 905"} /><br/><ContentValue value={"0572 011 270"} /></span>
             </li>
             <li className="flex gap-3">
               <Mail className="h-4 w-4 mt-0.5 text-accent shrink-0" />
-              <a href="mailto:parkopengineering@gmail.com" className="text-primary-foreground/85 hover:text-accent">
-                parkopengineering@gmail.com
-              </a>
+              <ContentAnchor href="mailto:parkopengineering@gmail.com" className="text-primary-foreground/85 hover:text-accent"><ContentValue value={"parkopengineering@gmail.com"} /></ContentAnchor>
             </li>
             <li className="flex gap-3">
               <MapPin className="h-4 w-4 mt-0.5 text-accent shrink-0" />
-              <span className="text-primary-foreground/85">Accra, Ghana</span>
+              <span className="text-primary-foreground/85"><ContentValue value={"Accra, Ghana"} /></span>
             </li>
           </ul>
         </div>
@@ -113,11 +104,12 @@ export function SiteFooter() {
 
       <div className="border-t border-primary-foreground/15">
         <div className="container-wide py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-primary-foreground/65">
-          <p>© {new Date().getFullYear()} Parko Engineering Limited. All rights reserved.</p>
+          <Link to="/admin" className="hover:text-accent">Admin Portal</Link>
+          <p><ContentValue value={"©"} />{new Date().getFullYear()}<ContentValue value={"Parko Engineering Limited. All rights reserved."} /></p>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-accent">Privacy Policy</a>
-            <a href="#" className="hover:text-accent">Terms of Service</a>
-            <a href="#" className="hover:text-accent">Cookie Policy</a>
+            <ContentAnchor href="#" className="hover:text-accent"><ContentValue value={"Privacy Policy"} /></ContentAnchor>
+            <ContentAnchor href="#" className="hover:text-accent"><ContentValue value={"Terms of Service"} /></ContentAnchor>
+            <ContentAnchor href="#" className="hover:text-accent"><ContentValue value={"Cookie Policy"} /></ContentAnchor>
           </div>
         </div>
       </div>

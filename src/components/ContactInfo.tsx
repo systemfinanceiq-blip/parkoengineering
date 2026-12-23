@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
 
 export function ContactInfo() {
@@ -10,10 +11,8 @@ export function ContactInfo() {
   ];
   return (
     <div className="bg-card border border-white/10 text-foreground rounded-md p-7 md:p-8">
-      <h2 className="font-display font-bold text-xl uppercase text-white">Get In Touch</h2>
-      <p className="mt-2 text-sm text-white/70">
-        Speak directly with our project consultants.
-      </p>
+      <h2 className="font-display font-bold text-xl uppercase text-white"><ContentValue value={"Get In Touch"} /></h2>
+      <p className="mt-2 text-sm text-white/70"><ContentValue value={"Speak directly with our project consultants."} /></p>
       <ul className="mt-6 space-y-5">
         {rows.map((r) => (
           <li key={r.label} className="flex gap-4">
@@ -21,8 +20,8 @@ export function ContactInfo() {
               <r.icon className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[10px] font-bold tracking-[0.22em] text-accent">{r.label}</p>
-              <p className="mt-1 text-sm text-white/85">{r.value}</p>
+              <p className="text-[10px] font-bold tracking-[0.22em] text-accent"><ContentValue value={r.label} /></p>
+              <p className="mt-1 text-sm text-white/85"><ContentValue value={r.value} /></p>
             </div>
           </li>
         ))}

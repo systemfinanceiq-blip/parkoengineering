@@ -1,3 +1,4 @@
+import { ContentAnchor, ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PageHeader } from "@/components/PageHeader";
@@ -99,6 +100,7 @@ function initials(name: string) {
 }
 
 function TeamPage() {
+  const managedItems = useContentCollection("team", TEAM);
   return (
     <SiteLayout>
       <PageHeader
@@ -110,14 +112,14 @@ function TeamPage() {
       <section className="py-16 md:py-20">
         <div className="container-wide">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TEAM.map((m, i) => (
+            {managedItems.map((m, i) => (
               <article
                 key={i}
                 className="group relative overflow-hidden rounded-md bg-card border border-border hover:shadow-2xl transition-all spotlight-card"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-muted">
                   {m.photo ? (
-                    <img
+                    <ContentImage contentKey="media:team:0"
                       src={m.photo}
                       alt={m.name}
                       loading="lazy"
@@ -126,7 +128,7 @@ function TeamPage() {
                   ) : (
                     <div className="h-full w-full grid place-items-center bg-primary text-primary-foreground">
                       <span className="font-display font-black text-6xl tracking-tight opacity-90">
-                        {initials(m.name)}
+                        <ContentValue value={initials(m.name)} />
                       </span>
                     </div>
                   )}
@@ -136,33 +138,33 @@ function TeamPage() {
                 </div>
                 <div className="p-5 border-t border-border">
                   <h2 className="font-display font-bold text-lg uppercase tracking-tight">
-                    {m.name}
+                    <ContentValue value={m.name} />
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {m.bio}
+                    <ContentValue value={m.bio} />
                   </p>
                   {(m.email || m.linkedin || m.phone) && (
                     <div className="mt-4 flex gap-2">
                       {m.email && (
-                        <a
+                        <ContentAnchor
                           href={`mailto:${m.email}`}
                           aria-label={`Email ${m.name}`}
                           className="grid h-9 w-9 place-items-center rounded-sm border border-border hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
                         >
                           <Mail className="h-4 w-4" />
-                        </a>
+                        </ContentAnchor>
                       )}
                       {m.phone && (
-                        <a
+                        <ContentAnchor
                           href={`tel:${m.phone}`}
                           aria-label={`Call ${m.name}`}
                           className="grid h-9 w-9 place-items-center rounded-sm border border-border hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
                         >
                           <Phone className="h-4 w-4" />
-                        </a>
+                        </ContentAnchor>
                       )}
                       {m.linkedin && (
-                        <a
+                        <ContentAnchor
                           href={m.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -170,7 +172,7 @@ function TeamPage() {
                           className="grid h-9 w-9 place-items-center rounded-sm border border-border hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
                         >
                           <Linkedin className="h-4 w-4" />
-                        </a>
+                        </ContentAnchor>
                       )}
                     </div>
                   )}

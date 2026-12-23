@@ -1,3 +1,4 @@
+import { ContentValue, ContentImage, ContentVideo, useContentCollection } from "@/components/WebsiteContent";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -87,6 +88,7 @@ const ITEMS: Item[] = [
 ];
 
 function GalleryPage() {
+  const managedItems = useContentCollection("gallery", ITEMS);
   const [active, setActive] = useState<Item | null>(null);
 
   return (
@@ -100,13 +102,13 @@ function GalleryPage() {
       <section className="py-16 md:py-20">
         <div className="container-wide">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {ITEMS.map((item, i) => (
+            {managedItems.map((item, i) => (
               <button
                 key={i}
                 onClick={() => setActive(item)}
                 className="group relative aspect-square overflow-hidden rounded-md bg-muted border border-border hover:shadow-2xl transition-all spotlight-card text-left"
               >
-                <img
+                <ContentImage contentKey="media:gallery:0"
                   src={item.type === "image" ? item.src : item.poster}
                   alt={item.caption}
                   loading="lazy"
@@ -121,7 +123,7 @@ function GalleryPage() {
                 )}
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
                   <p className="text-xs font-semibold text-white tracking-wide">
-                    {item.caption}
+                    <ContentValue value={item.caption} />
                   </p>
                 </div>
               </button>
@@ -147,13 +149,13 @@ function GalleryPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {active.type === "image" ? (
-              <img
+              <ContentImage contentKey="media:gallery:1"
                 src={active.src}
                 alt={active.caption}
                 className="w-full h-full max-h-[85vh] object-contain"
               />
             ) : (
-              <video
+              <ContentVideo contentKey="media:gallery:2"
                 src={active.src}
                 poster={active.poster}
                 controls
@@ -161,7 +163,7 @@ function GalleryPage() {
                 className="w-full h-full max-h-[85vh] object-contain bg-black"
               />
             )}
-            <p className="mt-3 text-center text-sm text-white/80">{active.caption}</p>
+            <p className="mt-3 text-center text-sm text-white/80"><ContentValue value={active.caption} /></p>
           </div>
         </div>
       )}
