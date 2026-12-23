@@ -27,6 +27,14 @@ import shiashie2 from "@/assets/shiashie-2.png.asset.json";
 import shiashie3 from "@/assets/shiashie-3.png.asset.json";
 import shiashie4 from "@/assets/shiashie-4.png.asset.json";
 import shiashieClip from "@/assets/shiashie-clip.mp4.asset.json";
+import buildingClip from "@/assets/gallery-building-construction.mp4.asset.json";
+import buildingPoster from "@/assets/gallery-building-construction-poster.jpg.asset.json";
+import foundationClip from "@/assets/gallery-foundation-works.mp4.asset.json";
+import foundationPoster from "@/assets/gallery-foundation-works-poster.jpg.asset.json";
+import finishingClip from "@/assets/gallery-interior-finishing-progress.mp4.asset.json";
+import finishingPoster from "@/assets/gallery-interior-finishing-progress-poster.jpg.asset.json";
+import walkthroughClip from "@/assets/gallery-interior-walkthrough.mp4.asset.json";
+import walkthroughPoster from "@/assets/gallery-interior-walkthrough-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -38,6 +46,8 @@ export const Route = createFileRoute("/gallery")({
           "Photos and short videos from Parko Engineering project sites across Ghana.",
       },
       { property: "og:title", content: "Gallery — Parko Engineering" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "On-site moments captured from our construction projects.",
@@ -52,6 +62,10 @@ type Item =
   | { type: "video"; src: string; poster: string; caption: string };
 
 const ITEMS: Item[] = [
+  { type: "video", src: buildingClip.url, poster: buildingPoster.url, caption: "Building construction progress" },
+  { type: "video", src: foundationClip.url, poster: foundationPoster.url, caption: "Foundation works in progress" },
+  { type: "video", src: finishingClip.url, poster: finishingPoster.url, caption: "Interior finishing progress" },
+  { type: "video", src: walkthroughClip.url, poster: walkthroughPoster.url, caption: "Interior project walkthrough" },
   { type: "image", src: shiashie1.url, caption: "Industrial building — Shiashie, East Legon" },
   { type: "image", src: shiashie2.url, caption: "Concrete pump on-site — Shiashie, East Legon" },
   { type: "image", src: shiashie3.url, caption: "Concrete mixer operations — Shiashie, East Legon" },
