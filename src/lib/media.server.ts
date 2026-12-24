@@ -1,9 +1,9 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Database } from '@/integrations/supabase/types';
-export async function resolveMedia<T>(value:T,client:SupabaseClient<Database>):Promise<T>{
+// Signs only the storage paths referenced by already-public website rows; the bucket has no client read policy.
+export async function resolveMedia<T>(value:T):Promise<T>{
  const serialized=JSON.stringify(value);
  const paths=[...new Set([...serialized.matchAll(/"storage:([^"\\]+)"/g)].map(match=>match[1]!))];
  if(!paths.length)return value;
+ const { supabaseAdmin: client } = await import('@/integrations/supabase/client.server');
  const result=await client.storage.from('website-media').createSignedUrls(paths,3600);
  if(result.error)throw new Error('Website media could not be loaded.');
  let output=serialized;

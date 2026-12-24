@@ -24,5 +24,5 @@ export const getWebsiteContent = createServerFn({ method: 'GET' }).handler(async
   const { data, error } = await client.from('website_collections').select('key,items');
   if (error) throw new Error('Website collections could not be loaded.');
   const collections = Object.fromEntries(data.map(row => [row.key,row.items]));
-  return resolveMedia({ content, collections },client);
+  return resolveMedia({ content, collections });
 });

@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Website media reads" ON storage.objects;
