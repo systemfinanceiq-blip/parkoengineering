@@ -5,11 +5,21 @@ const mediaUrl = z.string().refine(value => !value || value.startsWith('storage:
 export const getAdminData = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context}) => {
  const role = await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
  if(role.error || !role.data) throw new Error('Only approved admins can access this portal.');
- const [listings,content,collections] = await Promise.all([
- context.supabase.from('for_sale_ads').select('*').order('created_at',{ascending:false}).order('id',{ascending:false}),
- context.supabase.from('website_content').select('*'),context.supabase.from('website_collections').select('*')]);
- if(listings.error||content.error||collections.error) throw new Error('Content could not be loaded.');
- return {listings:listings.data,content:content.data,collections:collections.data};
+ const listings: import('@/lib/listings').SaleListing[] = [];
+ const content: {key:string;value:string}[] = [];
+ for(let offset=0;;){
+  const result=await context.supabase.from('for_sale_ads').select('*').order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+199);
+  if(result.error)throw new Error('Listings could not be loaded.');
+  listings.push(...result.data);if(!result.data.length)break;offset+=result.data.length;
+ }
+ for(let offset=0;;){
+  const result=await context.supabase.from('website_content').select('*').order('key').range(offset,offset+199);
+  if(result.error)throw new Error('Content could not be loaded.');
+  content.push(...result.data);if(!result.data.length)break;offset+=result.data.length;
+ }
+ const collections=await context.supabase.from('website_collections').select('*');
+ if(collections.error)throw new Error('Collections could not be loaded.');
+ return {listings,content,collections:collections.data};
 });
 export const saveListing = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid().optional(),title:z.string().trim().min(1),description_text:z.string().min(1),video_url_1:mediaUrl,video_url_2:mediaUrl,is_featured_popup:z.boolean(),status:z.enum(['active','archived'])})).handler(async ({data,context})=> {
  const role=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});

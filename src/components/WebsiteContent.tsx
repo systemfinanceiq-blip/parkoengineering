@@ -31,5 +31,5 @@ export function ContentAnchor(props:ComponentProps<'a'>) {
  const {content}=useContext(WebsiteContext);
  const original=props.href ?? '';
  const href=content['link:'+original] ?? original;
- return <a {...props} href={href}/>;
+ return <a {...props} href={href} onClick={href !== original ? undefined : props.onClick}/>;
 }
