@@ -17,7 +17,7 @@ export const getSaleListings = createServerFn({ method: 'GET' }).inputValidator(
   });
   let query = client.from('for_sale_ads').select('*').eq('status', 'active').order('created_at', { ascending: false }).order('id', { ascending: false });
   if(data.featuredOnly) query=query.eq('is_featured_popup',true);
-  const result = await query.range(data.offset,data.offset+(data.featuredOnly?0:29));
+  const result = await query.range(data.offset,data.offset+29);
   if (result.error) throw new Error('Property listings could not be loaded. Please try again.');
   return resolveMedia(result.data);
 });

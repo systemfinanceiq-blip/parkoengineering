@@ -29,6 +29,13 @@
       "when": 1798101830113,
       "tag": "0003_restrict_website_media_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798657961635,
+      "tag": "0004_allow_multiple_featured_property_ads",
+      "breakpoints": true
     }
   ]
 }

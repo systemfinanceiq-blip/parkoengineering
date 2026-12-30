@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.for_sale_ads_one_featured;
